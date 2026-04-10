@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_res_config_settings_barcode_auto" model="ir.ui.view">
+        <field name="name">res.config.settings.barcode.auto</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//setting[@id='process_operations_barcodes']" position="before">
+                <block title="Generación automática de códigos de barras">
+
+                    <setting
+                        string="Tipo de código de barras"
+                        help="Formato que se usará para todos los códigos generados automáticamente."
+                    >
+                        <field name="barcode_type"/>
+                    </setting>
+
+                    <setting
+                        string="Prefijo GS1 de empresa"
+                        help="Prefijo numérico de tu empresa (registrado en GS1/AECOC o prefijo interno 200-299)."
+                    >
+                        <field name="barcode_gs1_prefix" placeholder="Ej: 8434759"/>
+                    </setting>
+
+                    <setting>
+                        <div class="text-muted" style="font-size:0.85em;">
+                            <strong>EAN-13</strong>: usa tu prefijo GS1 completo. Con 7 dígitos tienes hasta 99.999 referencias.<br/>
+                            <strong>EAN-8</strong>: solo para envases pequeños. Prefijo máximo 4 dígitos.<br/>
+                            <strong>Code128 / Code39</strong>: sin restricción de longitud.<br/>
+                            <strong>Sin prefijo GS1</strong>: usa un número entre <code>200</code> y <code>299</code> para uso interno.
+                        </div>
+                    </setting>
+
+                </block>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
