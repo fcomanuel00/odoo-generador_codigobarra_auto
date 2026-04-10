@@ -8,7 +8,7 @@
         para cada variante de producto. Prefijo GS1 configurable desde Ajustes.
         Generación masiva, buscador por pistola y secuencia sin duplicados.
     """,
-    'author': 'Francisco Manuel Rodriguez',
+    'author': 'Framarketing',
     'maintainer': 'Framarketing',
     'website': 'https://framarketing.es',
     'license': 'OPL-1',
