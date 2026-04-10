@@ -1,144 +1,250 @@
-<!-- coding: utf-8 -->
-<meta charset="UTF-8">
-<section class="oe_container">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Códigos de Barras EAN-13 Automáticos por Variante — Framarketing</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; margin: 0; padding: 0; color: #333; background: #fff; }
+        h1, h2, h3, h4 { font-weight: 600; }
+        a { color: #533AB7; }
 
-    <div class="oe_row oe_spaced">
-        <div class="oe_span12">
-            <h2 class="oe_slogan" style="color:#533AB7;">Códigos de Barras EAN-13 Automáticos por Variante</h2>
-            <h3 class="oe_slogan">Genera códigos EAN-13 únicos y válidos para cada variante de producto, con tu prefijo GS1 oficial.</h3>
+        /* Header */
+        .mod-header { background: linear-gradient(135deg, #533AB7 0%, #3C2A8A 100%); color: #fff; padding: 60px 40px; text-align: center; }
+        .mod-header h1 { font-size: 2.4em; margin: 0 0 16px; }
+        .mod-header p { font-size: 1.15em; opacity: 0.9; max-width: 680px; margin: 0 auto; }
+
+        /* Badges */
+        .badges { margin-top: 28px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+        .badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 0.85em; }
+
+        /* Sections */
+        .section { padding: 56px 40px; max-width: 1100px; margin: 0 auto; }
+        .section-dark { background: #f8f7ff; }
+        .section-dark .section { background: transparent; }
+        h2.section-title { text-align: center; font-size: 1.8em; color: #533AB7; margin-bottom: 40px; }
+
+        /* Feature grid */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+        .feature-card { background: #fff; border: 1px solid #e8e4f8; border-radius: 10px; padding: 28px; box-shadow: 0 2px 8px rgba(83,58,183,0.06); }
+        .feature-card i { font-size: 2em; color: #533AB7; margin-bottom: 14px; display: block; }
+        .feature-card h3 { margin: 0 0 10px; font-size: 1.05em; color: #222; }
+        .feature-card p { margin: 0; font-size: 0.93em; color: #555; line-height: 1.6; }
+
+        /* Two-column list */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .two-col h3 { color: #533AB7; font-size: 1em; margin-bottom: 10px; }
+        .two-col ul { padding-left: 18px; margin: 0; }
+        .two-col ul li { margin-bottom: 7px; font-size: 0.93em; color: #444; line-height: 1.5; }
+
+        /* Steps */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .step { text-align: center; padding: 28px 20px; background: #fff; border-radius: 10px; border: 1px solid #e8e4f8; }
+        .step-num { font-size: 3em; font-weight: 700; color: #533AB7; line-height: 1; }
+        .step h3 { margin: 12px 0 8px; font-size: 1em; }
+        .step p { font-size: 0.88em; color: #666; margin: 0; line-height: 1.5; }
+
+        /* FAQ */
+        .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .faq-item h4 { color: #533AB7; margin: 0 0 8px; font-size: 0.97em; }
+        .faq-item p { margin: 0; font-size: 0.9em; color: #555; line-height: 1.6; }
+
+        /* Footer banner */
+        .mod-footer { background: #533AB7; color: #fff; text-align: center; padding: 40px; }
+        .mod-footer h2 { margin: 0 0 10px; font-size: 1.5em; }
+        .mod-footer p { margin: 0; opacity: 0.85; }
+
+        /* Compat icons */
+        .compat { display: flex; justify-content: center; gap: 40px; margin-top: 24px; flex-wrap: wrap; }
+        .compat-item { text-align: center; }
+        .compat-item span { display: block; font-size: 2em; margin-bottom: 6px; }
+        .compat-item p { margin: 0; font-size: 0.85em; opacity: 0.85; }
+
+        @media (max-width: 700px) {
+            .two-col, .steps, .faq-grid { grid-template-columns: 1fr; }
+            .mod-header h1 { font-size: 1.7em; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ════════════════════════════════════════════════════════════ -->
+<header class="mod-header">
+    <h1>&#128250; Códigos de Barras EAN-13<br/>Automáticos por Variante</h1>
+    <p>Genera códigos EAN-13 únicos y válidos para cada variante de producto, usando tu prefijo GS1 oficial. Sin duplicados, sin configuración compleja.</p>
+    <div class="badges">
+        <span class="badge">Odoo 19 Community</span>
+        <span class="badge">EAN-13 / EAN-8 / Code128 / Code39</span>
+        <span class="badge">Prefijo GS1 configurable</span>
+        <span class="badge">Self-hosted &amp; Docker</span>
+    </div>
+</header>
+
+<!-- ═══ QUÉ HACE ══════════════════════════════════════════════════════════ -->
+<div class="section-dark">
+    <div class="section">
+        <h2 class="section-title">¿Qué hace este módulo?</h2>
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <i>&#x25a6;</i>
+                <h3>Generación automática por variante</h3>
+                <p>Activa el switch en cualquier producto y cada variante (color, talla, etc.) recibe su propio código EAN-13 válido al instante. Sin duplicados, sin cálculos manuales.</p>
+            </div>
+
+            <div class="feature-card">
+                <i>&#9881;</i>
+                <h3>Prefijo GS1 configurable</h3>
+                <p>Introduce tu prefijo de empresa registrado en GS1/AECOC una sola vez en Ajustes. El módulo lo aplica automáticamente a todos los códigos. Cambia de empresa en segundos.</p>
+            </div>
+
+            <div class="feature-card">
+                <i>&#128269;</i>
+                <h3>Buscador por pistola</h3>
+                <p>Apunta la pistola a cualquier código y obtén al instante: nombre, variante, peso, volumen, precio, coste y categoría. Con botón directo a la ficha del producto.</p>
+            </div>
+
+            <div class="feature-card">
+                <i>&#9776;</i>
+                <h3>Generación masiva</h3>
+                <p>Selecciona varios productos en la lista, abre el menú Acción ⚙️ y genera todos los códigos de golpe. Wizard con resumen y opción de sobreescribir existentes.</p>
+            </div>
+
+            <div class="feature-card">
+                <i>&#128274;</i>
+                <h3>Secuencia sin duplicados</h3>
+                <p>Igual que la numeración de facturas en Odoo: cada código es único y permanente. El sistema nunca reutiliza un número aunque borres el producto.</p>
+            </div>
+
+            <div class="feature-card">
+                <i>&#128260;</i>
+                <h3>Múltiples formatos</h3>
+                <p>EAN-13 (recomendado), EAN-8 para envases pequeños, Code 128 y Code 39 para uso alfanumérico. Seleccionable desde Ajustes sin tocar código.</p>
+            </div>
+
         </div>
     </div>
+</div>
 
-    <div class="oe_row oe_spaced">
-        <div class="oe_span12" style="text-align:center;">
-            <img src="/custom_barcode_auto/static/description/banner.png" style="width:100%; max-width:1200px; border-radius:8px;"/>
-        </div>
-    </div>
+<!-- ═══ FUNCIONALIDADES ═══════════════════════════════════════════════════ -->
+<div class="section">
+    <h2 class="section-title">Funcionalidades detalladas</h2>
+    <div class="two-col">
 
-</section>
-
-<section class="oe_container oe_dark">
-    <div class="oe_row oe_spaced">
-        <h2 class="oe_slogan">¿Qué hace este módulo?</h2>
-
-        <div class="oe_span4">
-            <div class="oe_demo oe_picture oe_screenshot">
-                <h3><i class="fa fa-barcode"/> Generación EAN-13 automática</h3>
-                <p>Activa el switch en cualquier producto y cada variante recibe su propio código EAN-13 válido en el momento de ser creada. Sin duplicados, sin errores.</p>
-            </div>
-        </div>
-
-        <div class="oe_span4">
-            <div class="oe_demo oe_picture oe_screenshot">
-                <h3><i class="fa fa-cogs"/> Prefijo GS1 configurable</h3>
-                <p>Introduce tu prefijo de empresa registrado en GS1/AECOC desde Ajustes. El módulo lo usa automáticamente para todos los códigos. Cambia de empresa en segundos.</p>
-            </div>
-        </div>
-
-        <div class="oe_span4">
-            <div class="oe_demo oe_picture oe_screenshot">
-                <h3><i class="fa fa-sitemap"/> Un código por variante</h3>
-                <p>Cojín azul, cojín rojo, cojín verde: cada combinación de atributos tiene su propio EAN-13 único. Compatible con pistolas, TPV y marketplaces.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="oe_container">
-    <div class="oe_row oe_spaced">
-        <h2 class="oe_slogan">Funcionalidades principales</h2>
-
-        <div class="oe_span6">
-            <h3><i class="fa fa-check-circle" style="color:#533AB7;"/> Tipos de código soportados</h3>
+        <div>
+            <h3>&#128250; Tipos de código soportados</h3>
             <ul>
                 <li><strong>EAN-13</strong> — estándar internacional (recomendado)</li>
-                <li><strong>EAN-8</strong> — para envases pequeños</li>
+                <li><strong>EAN-8</strong> — para envases pequeños, prefijo máx. 4 dígitos</li>
                 <li><strong>Code 128</strong> — alfanumérico, longitud variable</li>
                 <li><strong>Code 39</strong> — alfanumérico, longitud variable</li>
             </ul>
 
-            <h3><i class="fa fa-check-circle" style="color:#533AB7;"/> Generación masiva</h3>
+            <h3 style="margin-top:24px;">&#9881; Generación masiva desde lista</h3>
             <ul>
-                <li>Selecciona varios productos en la lista</li>
+                <li>Selección múltiple con checkbox</li>
                 <li>Acción ⚙️ → "Generar código de barras"</li>
                 <li>Wizard con resumen: cuántas variantes tienen código y cuántas no</li>
                 <li>Opción de sobreescribir códigos existentes</li>
             </ul>
         </div>
 
-        <div class="oe_span6">
-            <h3><i class="fa fa-check-circle" style="color:#533AB7;"/> Buscador por pistola</h3>
+        <div>
+            <h3>&#128269; Buscador por pistola láser</h3>
             <ul>
                 <li>Menú Configuración → "Identificar por código de barras"</li>
-                <li>Apunta la pistola y dispara</li>
-                <li>Muestra: nombre, variante, peso, volumen, precio, coste, categoría</li>
-                <li>Botón directo a la ficha del producto</li>
+                <li>Campo con autofocus — dispara directamente sin clicar</li>
+                <li>Muestra: nombre completo, variante, peso, volumen</li>
+                <li>Muestra: precio de venta, coste, categoría, unidad de medida</li>
+                <li>Botón directo a la ficha de la variante</li>
             </ul>
 
-            <h3><i class="fa fa-check-circle" style="color:#533AB7;"/> Control total</h3>
+            <h3 style="margin-top:24px;">&#128274; Control total sobre los códigos</h3>
             <ul>
-                <li>Secuencia interna sin duplicados (igual que la numeración de facturas)</li>
                 <li>Switch por producto: activa solo donde lo necesitas</li>
-                <li>Botón "Generar ahora" para variantes existentes</li>
-                <li>Los códigos ya asignados nunca se sobreescriben accidentalmente</li>
+                <li>Botón "Generar ahora" para variantes ya existentes</li>
+                <li>Los códigos asignados nunca se sobreescriben accidentalmente</li>
+                <li>Compatible con importación masiva CSV/Excel de códigos manuales</li>
             </ul>
         </div>
+
     </div>
-</section>
+</div>
 
-<section class="oe_container oe_dark">
-    <div class="oe_row oe_spaced">
-        <h2 class="oe_slogan">Configuración en 3 pasos</h2>
-
-        <div class="oe_span4" style="text-align:center;">
-            <h1 style="color:#533AB7; font-size:48px;">1</h1>
-            <h3>Instala el módulo</h3>
-            <p>Aplicaciones → busca "Códigos de Barras Automáticos" → Instalar</p>
-        </div>
-
-        <div class="oe_span4" style="text-align:center;">
-            <h1 style="color:#533AB7; font-size:48px;">2</h1>
-            <h3>Configura tu prefijo GS1</h3>
-            <p>Ajustes → Inventario → Generación automática → introduce tu prefijo y el tipo de código</p>
-        </div>
-
-        <div class="oe_span4" style="text-align:center;">
-            <h1 style="color:#533AB7; font-size:48px;">3</h1>
-            <h3>Activa en tus productos</h3>
-            <p>Abre cualquier producto → activa el switch → los códigos se generan solos</p>
+<!-- ═══ PASOS ═════════════════════════════════════════════════════════════ -->
+<div class="section-dark">
+    <div class="section">
+        <h2 class="section-title">Configuración en 3 pasos</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <h3>Instala el módulo</h3>
+                <p>Aplicaciones → busca "Códigos de Barras Automáticos" → Instalar</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <h3>Configura tu prefijo GS1</h3>
+                <p>Ajustes → Inventario → introduce tu prefijo y selecciona el tipo de código</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <h3>Activa en tus productos</h3>
+                <p>Abre cualquier producto → activa el switch → los códigos se generan solos</p>
+            </div>
         </div>
     </div>
-</section>
+</div>
 
-<section class="oe_container">
-    <div class="oe_row oe_spaced">
-        <h2 class="oe_slogan">Preguntas frecuentes</h2>
+<!-- ═══ FAQ ═══════════════════════════════════════════════════════════════ -->
+<div class="section">
+    <h2 class="section-title">Preguntas frecuentes</h2>
+    <div class="faq-grid">
 
-        <div class="oe_span6">
+        <div class="faq-item">
             <h4>¿Necesito un prefijo GS1 registrado?</h4>
-            <p>No es obligatorio. Si no tienes prefijo GS1, puedes usar cualquier número entre 200 y 299, reservados por GS1 para uso interno de empresa. Si quieres vender en marketplaces o intercambiar datos con proveedores, sí necesitarás un prefijo oficial (contacta con AECOC en España).</p>
+            <p>No es obligatorio. Sin prefijo GS1, puedes usar cualquier número entre 200 y 299, reservados por GS1 para uso interno. Si vendes en marketplaces o intercambias datos con proveedores, sí necesitarás un prefijo oficial (contacta con AECOC en España).</p>
         </div>
 
-        <div class="oe_span6">
+        <div class="faq-item">
             <h4>¿Los códigos son permanentes?</h4>
             <p>Sí. Una vez asignado, el código EAN-13 es el DNI del producto. El sistema nunca reutiliza un número aunque borres el producto, igual que Odoo no reutiliza números de factura.</p>
         </div>
 
-        <div class="oe_span6">
+        <div class="faq-item">
             <h4>¿Funciona con variantes de color, talla, etc.?</h4>
             <p>Exactamente para eso está diseñado. Cojín azul, cojín rojo y cojín verde reciben tres códigos distintos automáticamente al guardar el producto.</p>
         </div>
 
-        <div class="oe_span6">
-            <h4>¿Es compatible con el módulo de códigos de barras de Odoo?</h4>
+        <div class="faq-item">
+            <h4>¿Es compatible con el módulo de códigos de barras nativo de Odoo?</h4>
             <p>Sí, son complementarios. El módulo nativo gestiona operaciones de almacén; este módulo genera y gestiona los propios códigos. Pueden coexistir sin conflictos.</p>
         </div>
-    </div>
-</section>
 
-<section class="oe_container oe_dark">
-    <div class="oe_row oe_spaced" style="text-align:center;">
-        <h2 class="oe_slogan">Compatible con Odoo 19 Community</h2>
-        <p style="font-size:16px;">No requiere Odoo Enterprise. Funciona con instalaciones self-hosted y Docker.</p>
+        <div class="faq-item">
+            <h4>¿Requiere Odoo Enterprise?</h4>
+            <p>No. El módulo está diseñado específicamente para Odoo 19 Community. Funciona en instalaciones self-hosted y entornos Docker.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>¿Puedo cambiar el prefijo GS1 después?</h4>
+            <p>Sí. Cambiar el prefijo en Ajustes solo afecta a los códigos nuevos. Los ya generados mantienen su código original, garantizando la trazabilidad existente.</p>
+        </div>
+
     </div>
-</section>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer class="mod-footer">
+    <h2>Compatible con Odoo 19 Community</h2>
+    <p>No requiere Odoo Enterprise &nbsp;·&nbsp; Self-hosted &amp; Docker &nbsp;·&nbsp; Soporte: info@framarketing.es</p>
+    <div class="compat">
+        <div class="compat-item"><span>&#128250;</span><p>EAN-13 / EAN-8</p></div>
+        <div class="compat-item"><span>&#9881;</span><p>GS1 configurable</p></div>
+        <div class="compat-item"><span>&#128274;</span><p>Sin duplicados</p></div>
+        <div class="compat-item"><span>&#128269;</span><p>Buscador pistola</p></div>
+        <div class="compat-item"><span>&#9776;</span><p>Generación masiva</p></div>
+    </div>
+</footer>
+
+</body>
+</html>
