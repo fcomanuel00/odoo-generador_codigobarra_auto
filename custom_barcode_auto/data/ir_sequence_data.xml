@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Secuencia de contador puro, SIN prefijo hardcodeado.
+            El prefijo GS1 se lee en tiempo de ejecución desde ir.config_parameter
+            y se concatena en Python, lo que permite cambiarlo sin tocar la secuencia
+            ni perder el contador actual.
+
+            padding="10": garantiza hasta 10 dígitos numéricos.
+            En la práctica se usan solo los necesarios según la longitud del prefijo:
+              - Prefijo 7 dígitos → 5 dígitos de producto (max 99.999 refs)
+              - Prefijo 4 dígitos → 8 dígitos de producto (max 99.999.999 refs)
+        -->
+        <record id="seq_product_barcode" model="ir.sequence">
+            <field name="name">Código de Barras Producto (EAN-13)</field>
+            <field name="code">product.barcode</field>
+            <field name="prefix"></field>
+            <field name="padding">10</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

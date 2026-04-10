@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_product_template_barcode_auto_form" model="ir.ui.view">
+        <field name="name">product.template.barcode.auto.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="barcode_auto" widget="boolean_toggle"/>
+                <button
+                    name="action_generate_barcodes"
+                    string="⟳ Generar códigos ahora"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="not barcode_auto"
+                />
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="action_barcode_lookup_wizard" model="ir.actions.act_window">
+        <field name="name">Identificar producto por código de barras</field>
+        <field name="res_model">barcode.lookup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_barcode_lookup"
+        name="Identificar por código de barras"
+        parent="stock.menu_product_in_config_stock"
+        action="action_barcode_lookup_wizard"
+        sequence="50"
+    />
+
+</odoo>

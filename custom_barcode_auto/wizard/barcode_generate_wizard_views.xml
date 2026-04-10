@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_barcode_generate_wizard_form" model="ir.ui.view">
+        <field name="name">barcode.generate.wizard.form</field>
+        <field name="model">barcode.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generar códigos de barras">
+
+                <!-- RESUMEN: cuántas variantes hay y cuántas tienen código -->
+                <group string="Resumen de variantes seleccionadas">
+                    <group>
+                        <field name="total_variants" readonly="1"/>
+                        <field name="variants_with_barcode" readonly="1"/>
+                        <field name="variants_without_barcode" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="product_ids" widget="many2many_tags" readonly="1"/>
+                    </group>
+                </group>
+
+                <!-- OPCIONES -->
+                <group string="Opciones">
+                    <field name="overwrite" widget="boolean_toggle"/>
+                    <div class="text-muted" colspan="2" style="font-size:0.85em; margin-top:4px;">
+                        <strong>Sin sobreescribir</strong>: solo se generan códigos
+                        para las <field name="variants_without_barcode" readonly="1"
+                        nolabel="1" class="d-inline"/> variante(s) que no tienen ninguno.
+                        <br/>
+                        <strong>Con sobreescribir</strong>: se reemplazarán
+                        <field name="total_variants" readonly="1" nolabel="1" class="d-inline"/>
+                        código(s), incluyendo los ya existentes.
+                    </div>
+                </group>
+
+                <footer>
+                    <button
+                        name="action_generate"
+                        string="Confirmar y generar"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

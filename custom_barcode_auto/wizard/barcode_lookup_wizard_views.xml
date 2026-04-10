@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_barcode_lookup_wizard_form" model="ir.ui.view">
+        <field name="name">barcode.lookup.wizard.form</field>
+        <field name="model">barcode.lookup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Identificador de producto por código de barras">
+
+                <!-- ZONA DE ENTRADA: el autofocus hace que la pistola pueda
+                     disparar directamente sin necesidad de clicar en el campo -->
+                <group string="Escanear o introducir código">
+                    <field
+                        name="barcode_input"
+                        autofocus="autofocus"
+                        placeholder="Apunta la pistola y dispara, o escribe el código aquí..."
+                        nolabel="1"
+                    />
+                </group>
+
+                <!-- BLOQUE DE RESULTADOS: invisible hasta que se encuentre un producto -->
+                <group string="Información del producto" invisible="not product_found">
+                    <group string="Identificación">
+                        <field name="display_name_result" string="Nombre"/>
+                        <field name="internal_ref"/>
+                        <field name="variant_info"/>
+                        <field name="product_categ"/>
+                        <field name="uom_name"/>
+                        <field name="barcode_confirmed"/>
+                    </group>
+                    <group string="Medidas y precios">
+                        <field name="product_weight"/>
+                        <field name="product_volume"/>
+                        <field name="list_price" widget="monetary"/>
+                        <field name="standard_price" widget="monetary"/>
+                    </group>
+                    <group col="1" string="Descripción">
+                        <field name="product_description" nolabel="1"/>
+                    </group>
+                </group>
+
+                <!-- Campos técnicos ocultos (necesarios para la lógica pero sin mostrar) -->
+                <field name="product_found" invisible="1"/>
+                <field name="product_id" invisible="1"/>
+
+                <footer>
+                    <!-- Botón principal: ejecuta la búsqueda -->
+                    <button
+                        name="action_lookup"
+                        string="Buscar"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <!-- Solo visible tras encontrar un producto -->
+                    <button
+                        name="action_open_product"
+                        string="Abrir ficha del producto"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not product_found"
+                    />
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>
